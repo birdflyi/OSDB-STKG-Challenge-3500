@@ -1,47 +1,66 @@
 # OSDB-STKG 2023 Challenge-3500
 
-3,500 道英文图查询题覆盖 696 张冻结图。题面提供问句、图标识和公开 schema。评分包单独提供参考查询、参数、期望结果和分层。难、中、易分别为 1,378、1,072、1,050 题。
+English · [简体中文](README_zh.md)
 
-## 从原始数据重建一张图
+Challenge-3500 is a Text-to-Cypher benchmark for querying activity and references across open-source software repositories. Each of its 3,500 English questions identifies a frozen graph and a public schema. A prediction is scored by executing its query and comparing the returned answer with the frozen reference.
 
-1. 从[项目发布页](https://github.com/birdflyi/OSDB-STKG-Challenge-3500/releases/tag/v1.0.0)取得三个发布包，在本目录运行 `sha256sum -c SHA256SUMS`。从 [Zenodo v1.0](https://doi.org/10.5281/zenodo.18817348) 下载并解压原始数据，将环境变量 `RAW` 指向含有 `repos_GH_CoRE` 子目录的路径。
-2. 使用 Python 3.10 或更新版本，运行 `python -m pip install -r requirements.txt`。题面、评分及参考关系层三个 ZIP 均可直接读取。
-3. 为每张图准备独立的空 Neo4j 数据库。下面的命令在本地启动一个临时实例。等待 HTTP 服务就绪，再选下方一个示例。运行另一个示例前，先停止该临时容器，再启动一个新容器。
+## Downloads
+
+| Download | Contents | When to use it |
+|---|---|---|
+| [OSDB_STKG_3500_QUESTIONS.zip](https://github.com/birdflyi/OSDB-STKG-Challenge-3500/releases/download/v1.0.0/OSDB_STKG_3500_QUESTIONS.zip) | 3,500 English questions, schemas and graph source manifests | Generate predictions. Join each question to its public schema by `schema_sha256` and to its graph by `graph`. |
+| [OSDB_STKG_3500_SCORING.zip](https://github.com/birdflyi/OSDB-STKG-Challenge-3500/releases/download/v1.0.0/OSDB_STKG_3500_SCORING.zip) | Reference queries, parameters, expected columns and rows, difficulty labels, and `score.py` | Evaluate completed predictions by question `id`. Keep this archive outside the model input. |
+| [OSDB_STKG_REFERENCE_LAYER.zip](https://github.com/birdflyi/OSDB-STKG-Challenge-3500/releases/download/v1.0.0/OSDB_STKG_REFERENCE_LAYER.zip) | 264 CSV files of aggregated reference relationships | Rebuild the 264 single-repository graphs that use this derived layer. Supply the ZIP directly to the importer. |
+
+Download the three archives into the repository directory. Verify them with `sha256sum -c SHA256SUMS`. Graph reconstruction also uses the [2023 source data on Zenodo](https://doi.org/10.5281/zenodo.18817348).
+
+## Rebuild a graph and check a reference answer
+
+1. Extract the Zenodo archive and set `RAW` to the directory containing `repos_GH_CoRE`.
+2. With Python 3.10 or later, run `python -m pip install -r requirements.txt`.
+3. Start an empty Neo4j database using the command below. Wait for its HTTP service, then run one of the three examples. Each example checks the column names and ordered result rows against one reference answer.
 
 ```sh
 docker run -d --rm --name osdb-challenge-test -p 127.0.0.1:7474:7474 -e NEO4J_AUTH=none neo4j:5.26.32
 ```
 
-已有实例可通过 `--url` 指定 HTTP 地址，并通过 `NEO4J_USER` 和 `NEO4J_PASSWORD` 提供凭据。目标库为 neo4j。导入若中断，请换一个空库重新开始。
-
-**事件关系单仓库**
+**Single repository with event relationships**
 
 ```sh
 python build_graph.py --raw "$RAW" --questions OSDB_STKG_3500_QUESTIONS.zip --scoring OSDB_STKG_3500_SCORING.zip --supplement OSDB_STKG_REFERENCE_LAYER.zip --graph osdb-source-01419be05d066113af8b863a85b44860fb160c75fe5386d8a5a4270dc0d56362 --verify-id osdb:02942e95c1a17bf74dccd35d1539805fd5b80e98ffad789aa793a98ea3326ee3
 ```
 
-**引用关系单仓库**
+**Single repository with aggregated reference relationships**
 
 ```sh
 python build_graph.py --raw "$RAW" --questions OSDB_STKG_3500_QUESTIONS.zip --scoring OSDB_STKG_3500_SCORING.zip --supplement OSDB_STKG_REFERENCE_LAYER.zip --graph osdb-source-d1e25b7cca58835e3444d56b5eef9f6e22d64337b53963f48be3bcf8bb03d649 --verify-id osdb:cc175fcc6539e202630fece1f91d13e908443a79cad5ca52bb7aca5dbbdd6496
 ```
 
-**跨仓库**
+**Cross-repository graph**
 
 ```sh
 python build_graph.py --raw "$RAW" --questions OSDB_STKG_3500_QUESTIONS.zip --scoring OSDB_STKG_3500_SCORING.zip --supplement OSDB_STKG_REFERENCE_LAYER.zip --graph osdb-pair-a6d27ae919935c79 --verify-id osdb-pair:afef19adaad4281dd5f5c3b0a101a54df1b7fd01552fe10dc826065b1f843f00
 ```
 
-单仓库图按冻结投影生成节点、边和原始记录，导入前校验源文件及投影摘要。264 张单仓库图还需读取参考关系聚合层，所需 CSV 在第三个发布包中。三张跨仓库图沿用实际评测的记录层，按来源仓库与记录中的实体标识连接。示例会执行该题的参考查询并核对列、行及顺序。其余题可从题面按 id 查到 graph，用同一命令替换两个标识。
+Each graph needs a fresh database. To switch examples, run `docker stop osdb-challenge-test` and repeat the Docker command. To use an existing empty instance, specify its HTTP address with `--url` and supply credentials through `NEO4J_USER` and `NEO4J_PASSWORD`. The importer targets the `neo4j` database.
 
-## 评测与引用
+The benchmark covers 696 graphs and 586 distinct public schemas. Single-repository graphs include typed graph elements and source records. The three cross-repository graphs link source records through repository and entity identifiers. To verify another question, replace both `--graph` and `--verify-id` with the corresponding values from `questions.jsonl`.
 
-生成方法的输入取自题面包。评测时再打开评分包，按包内 README 准备预测结果并调用 score.py。分层使用七种方法的端到端结果，历史题和原 OSDB-STKG 评测有重叠。报告结果时请注明挑战集版本与选题方式。
+## Score predictions
 
-[复现来源、方法论文与权重](REPRODUCTION_SOURCES.md) · [第五章 RefQ 项目](https://github.com/birdflyi/OSDB_RefQ) · [原始数据 v1.0，CC BY 4.0](https://doi.org/10.5281/zenodo.18817348)
+Write one JSON object per question in `predictions.jsonl`, with `id`, `status`, `complete`, `columns` and `rows`. The scorer requires all 3,500 unique question IDs. A complete execution earns one point when both its columns and ordered rows match the reference. All other outcomes contribute zero.
 
-## 许可与署名
+```sh
+unzip -q OSDB_STKG_3500_SCORING.zip -d scoring
+python scoring/score.py predictions.jsonl scoring/references.jsonl
+```
 
-挑战题、参考答案、分层及派生数据采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。源数据为 *GitHub OSDB Social-Technical Network Reference Relationship Dataset 2023* v1.0，作者署名见 [Zenodo 记录](https://doi.org/10.5281/zenodo.18817348)。本发布增加了自然语言题、参考查询与答案、难度分层及用于建图的引用聚合层。引用时请同时注明源数据和本挑战集版本。
+## Sampling and interpretation
 
-新增的建图入口 build_graph.py 与评分工具 score.py 使用 [MIT](LICENSE)。沿用的投影与导入组件（publication/、helpers/、project.py）保留 [Apache-2.0](LICENSE-APACHE-2.0)。外部模型及作者提供的测评材料遵循各自的许可。
+Difficulty is empirical. Of seven evaluated methods, 0–2 correct answers define a hard question, 3–5 a medium question, and 6–7 an easy question. The frozen sample contains 1,378 hard, 1,072 medium and 1,050 easy questions. Report these proportions when comparing methods that contributed to the strata. Some historical questions overlap with the earlier OSDB-STKG evaluation.
+
+## Attribution and licenses
+
+When citing the benchmark, include [Challenge-3500 v1.0.0](https://github.com/birdflyi/OSDB-STKG-Challenge-3500/releases/tag/v1.0.0) and its source, [*GitHub OSDB Social-Technical Network Reference Relationship Dataset 2023*, v1.0](https://doi.org/10.5281/zenodo.18817348). This release adds questions, reference queries and results, difficulty strata, and the derived reference layer. The benchmark data use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The new importer and scorer use the [MIT License](LICENSE). The reused projection and import components retain [Apache-2.0](LICENSE-APACHE-2.0).
+
+[Reproduction sources and method references (Chinese)](REPRODUCTION_SOURCES.md) · [Companion RefQ project](https://github.com/birdflyi/OSDB_RefQ)
