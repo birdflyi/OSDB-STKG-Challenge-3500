@@ -4,9 +4,24 @@ English · [简体中文](README_zh.md)
 
 Challenge-3500 is a Text-to-Cypher benchmark for querying activity and references across open-source software repositories. Each of its 3,500 English questions identifies a frozen graph and a public schema. A prediction is scored by executing its query and comparing the returned answer with the frozen reference.
 
-## Results on Challenge-3500
+## ★ Results on Challenge-3500
 
-The December 2026 evaluation uses the same 3,500 questions for every configuration. With no examples or execution feedback, Enhanced Dual-Layer answers 2,330 correctly (66.57%), Enhanced Direct 1,567 (44.77%) and Schema Filtering 2,222 (63.49%). To isolate the contribution of the intent note, compare Enhanced Dual-Layer against its own note-free configuration, which answers 2,223 correctly (63.51%). The ★ scorecard provides ten main configurations, three additional ablations and a grade for every question. Compare methods within the same example and feedback allowance. [Results, fair-comparison protocol and verification](evaluation/star-2026-12-05/README.md)
+Each percentage below is the share of the same 3,500 questions answered correctly. Compare methods within a row, where they have the same access to examples and execution feedback.
+
+| Examples and feedback available | Comparison method | Enhanced Dual-Layer |
+|---|---|---:|
+| No examples or feedback | Enhanced Direct 44.77%, Schema Filtering 63.49% | **66.57%** |
+| Same five retrieved examples | Dynamic ICL 63.23% | **65.37%** |
+| One repair after an eligible error | Direct-feedback 51.89% | **68.66%** |
+| Same public schema hints and up to two repairs | Adaptive Text2GQL 62.54% | **67.54%** |
+
+Enabling the intent note in the enhanced pipeline raised its score from 2,223 to 2,330 correct answers. On the same questions, 252 changed from incorrect to correct and 145 changed from correct to incorrect. [All ten ★ configurations, three additional ablations and per-question grades](evaluation/star-2026-12-05/README.md)
+
+### Fair-comparison principles
+
+1. **Use a common denominator.** Fix the questions, graph snapshots and references before comparison. Count every eligible question, including execution failures. A complete empty result earns credit when it matches the reference. Report wins, ties, losses and gaps in coverage.
+2. **Keep evaluation evidence out of generation.** Reserve reference answers, historical difficulty votes and per-question grades for evaluation. Test changes inspired by inspected errors on independent questions or question families.
+3. **Match external information and opportunities.** Both methods receive the same ordered examples or the same feedback allowance. Each sees its own execution result. Test shared engineering changes on both sides and report the actual calls and tokens each method uses.
 
 ## Downloads
 

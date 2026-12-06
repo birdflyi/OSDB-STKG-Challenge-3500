@@ -23,7 +23,7 @@ Cypher-RI† is a separate reference point. It delivered 16 correct answers (0.4
 
 ### What did the intent note contribute?
 
-The dual-layer query generator reads the question and public schema in all four configurations below. The note-free generator receives an empty notes object. Within each row, the two columns score the same generated query before and after deterministic checks. The two enhanced cells give the note comparison under the configuration used in the main table.
+The dual-layer query generator reads the question and public schema in all four configurations below. The note-free generator receives an empty notes object. Within each row, the two columns score the same generated draft before and after deterministic checks. The two enhanced cells give the note comparison under the configuration used in the main table.
 
 | Input to the query generator | Before checks (Pure) | After checks (Enhanced) |
 |---|---:|---:|
