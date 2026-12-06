@@ -25,7 +25,8 @@
 
 | 条目 | 公开依据及本项目的实现范围 |
 |---|---|
-| Direct、Direct-feedback、Ours | Direct 为直接生成，Direct-feedback 共享首轮并按条件最多纠错一次。Ours 为纯双层语义槽。三者为本文实验配置；作者项目入口为 [OSDB_CSTKG_Text2Cypher](https://github.com/birdflyi/OSDB_CSTKG_Text2Cypher)。项目主页用于定位工程；本挑战集的全部执行脚本和配置是否已包含在某个公开发布版，尚待发布前核对。 |
+| Direct、Enhanced Direct、Direct-feedback | Direct 直接生成查询，Enhanced Direct 在原生首稿上应用公开检查，Direct-feedback 在符合条件的报错后最多纠错一次。★ 成绩采用移除显式拒答条款的 OSDB 提示。[同条件评测口径](evaluation/star-2026-12-05/README.md) |
+| Ours 与 Pure Dual-Layer | 建集时参与七法投票的 Ours 使用当时的纯双层配置。★ 主表中的 Ours 指增强双层（意图笔记、查询生成及确定性检查）。Pure Dual-Layer★ 是同一查询首稿在增强检查前的消融。工程入口为 [OSDB_CSTKG_Text2Cypher](https://github.com/birdflyi/OSDB_CSTKG_Text2Cypher)。 |
 | Adaptive Text2GQL | [论文](https://aclanthology.org/2026.acl-long.804/) · [作者代码的固定提交](https://github.com/nf202/Text2Graph/tree/90bad253a40594777015fd49ab2214ededefa1b9)。本文采用公开批处理配置，关闭演化示例池。 |
 | Dynamic ICL | [ZOGRASCOPE 论文](https://aclanthology.org/2025.findings-emnlp.227/) · [作者项目](https://github.com/interact-erc/ZOGRASCOPE) · [检索编码器](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)。跨域 5-shot 是本文配置，示例取自独立的 CypherBench 训练池。 |
 | Schema Filtering | [论文及 Exact-Match 示意](https://ceur-ws.org/Vol-4020/Paper_ID_5.pdf)。本文根据公开论文重实现，并使用共同生成底座。 |

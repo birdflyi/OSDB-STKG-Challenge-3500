@@ -1,0 +1,444 @@
+{
+  "benchmark": "OSDB-STKG 2023 Challenge-3500",
+  "dataset_version": "v1.0.0",
+  "model": "DeepSeek-V4.1-Flash-1017",
+  "question_archive_sha256": "742e5b843bc837d45aa7e5715dc6de7df9581512c4f2b535934592df88b0d6df",
+  "scoring_archive_sha256": "6093b3fd3e7e03c16ca6d8cf74892bce01afe4205f6a28184bf7a2f5f9d84d27",
+  "grades_file": "per_question_grades.jsonl",
+  "grades_file_sha256": "add384b4678f1d476bdf34f3d710216e559c34beaa0eb06270c0f25cca5ebdbb",
+  "grade_definitions": {
+    "C": "Correct comparable answer.",
+    "W": "Incorrect comparable answer.",
+    "M": "No comparable answer delivered."
+  },
+  "accuracy": "100 * C / (C + W + M), rounded to two decimal places.",
+  "strata": "Use the frozen band in strata.jsonl from the scoring package. The original seven-method votes determined the bands at dataset construction.",
+  "direct_prompt": "Direct, Enhanced Direct and Direct-feedback use the revised OSDB prompt with the refusal instruction removed. Each feedback method inherits its own first draft.",
+  "tables": {
+    "table_1_starred": [
+      "schema_filtering",
+      "direct",
+      "enhanced_direct",
+      "ours",
+      "dynamic_icl",
+      "ours_five",
+      "direct_feedback",
+      "ours_fb",
+      "adaptive",
+      "ours_adaptive"
+    ],
+    "table_2_panel_A": [
+      "direct",
+      "enhanced_direct",
+      "no_notes_pure",
+      "no_notes",
+      "pure",
+      "ours"
+    ]
+  },
+  "methods": {
+    "schema_filtering": {
+      "label": "Schema Filtering",
+      "overall": {
+        "n": 3500,
+        "C": 2222,
+        "W": 845,
+        "M": 433,
+        "accuracy_percent": 63.49
+      },
+      "hard": {
+        "n": 1378,
+        "C": 281,
+        "W": 739,
+        "M": 358,
+        "accuracy_percent": 20.39
+      },
+      "middle": {
+        "n": 1072,
+        "C": 933,
+        "W": 78,
+        "M": 61,
+        "accuracy_percent": 87.03
+      },
+      "easy": {
+        "n": 1050,
+        "C": 1008,
+        "W": 28,
+        "M": 14,
+        "accuracy_percent": 96.0
+      }
+    },
+    "direct": {
+      "label": "Direct",
+      "overall": {
+        "n": 3500,
+        "C": 1555,
+        "W": 460,
+        "M": 1485,
+        "accuracy_percent": 44.43
+      },
+      "hard": {
+        "n": 1378,
+        "C": 93,
+        "W": 337,
+        "M": 948,
+        "accuracy_percent": 6.75
+      },
+      "middle": {
+        "n": 1072,
+        "C": 546,
+        "W": 87,
+        "M": 439,
+        "accuracy_percent": 50.93
+      },
+      "easy": {
+        "n": 1050,
+        "C": 916,
+        "W": 36,
+        "M": 98,
+        "accuracy_percent": 87.24
+      }
+    },
+    "enhanced_direct": {
+      "label": "Enhanced Direct",
+      "overall": {
+        "n": 3500,
+        "C": 1567,
+        "W": 462,
+        "M": 1471,
+        "accuracy_percent": 44.77
+      },
+      "hard": {
+        "n": 1378,
+        "C": 95,
+        "W": 338,
+        "M": 945,
+        "accuracy_percent": 6.89
+      },
+      "middle": {
+        "n": 1072,
+        "C": 555,
+        "W": 88,
+        "M": 429,
+        "accuracy_percent": 51.77
+      },
+      "easy": {
+        "n": 1050,
+        "C": 917,
+        "W": 36,
+        "M": 97,
+        "accuracy_percent": 87.33
+      }
+    },
+    "ours": {
+      "label": "Ours (Enhanced Dual-Layer)",
+      "overall": {
+        "n": 3500,
+        "C": 2330,
+        "W": 656,
+        "M": 514,
+        "accuracy_percent": 66.57
+      },
+      "hard": {
+        "n": 1378,
+        "C": 334,
+        "W": 616,
+        "M": 428,
+        "accuracy_percent": 24.24
+      },
+      "middle": {
+        "n": 1072,
+        "C": 957,
+        "W": 37,
+        "M": 78,
+        "accuracy_percent": 89.27
+      },
+      "easy": {
+        "n": 1050,
+        "C": 1039,
+        "W": 3,
+        "M": 8,
+        "accuracy_percent": 98.95
+      }
+    },
+    "dynamic_icl": {
+      "label": "Dynamic ICL",
+      "overall": {
+        "n": 3500,
+        "C": 2213,
+        "W": 754,
+        "M": 533,
+        "accuracy_percent": 63.23
+      },
+      "hard": {
+        "n": 1378,
+        "C": 295,
+        "W": 702,
+        "M": 381,
+        "accuracy_percent": 21.41
+      },
+      "middle": {
+        "n": 1072,
+        "C": 923,
+        "W": 46,
+        "M": 103,
+        "accuracy_percent": 86.1
+      },
+      "easy": {
+        "n": 1050,
+        "C": 995,
+        "W": 6,
+        "M": 49,
+        "accuracy_percent": 94.76
+      }
+    },
+    "ours_five": {
+      "label": "Ours + 5-shot",
+      "overall": {
+        "n": 3500,
+        "C": 2288,
+        "W": 637,
+        "M": 575,
+        "accuracy_percent": 65.37
+      },
+      "hard": {
+        "n": 1378,
+        "C": 344,
+        "W": 603,
+        "M": 431,
+        "accuracy_percent": 24.96
+      },
+      "middle": {
+        "n": 1072,
+        "C": 946,
+        "W": 30,
+        "M": 96,
+        "accuracy_percent": 88.25
+      },
+      "easy": {
+        "n": 1050,
+        "C": 998,
+        "W": 4,
+        "M": 48,
+        "accuracy_percent": 95.05
+      }
+    },
+    "direct_feedback": {
+      "label": "Direct-feedback",
+      "overall": {
+        "n": 3500,
+        "C": 1816,
+        "W": 614,
+        "M": 1070,
+        "accuracy_percent": 51.89
+      },
+      "hard": {
+        "n": 1378,
+        "C": 142,
+        "W": 478,
+        "M": 758,
+        "accuracy_percent": 10.3
+      },
+      "middle": {
+        "n": 1072,
+        "C": 686,
+        "W": 98,
+        "M": 288,
+        "accuracy_percent": 63.99
+      },
+      "easy": {
+        "n": 1050,
+        "C": 988,
+        "W": 38,
+        "M": 24,
+        "accuracy_percent": 94.1
+      }
+    },
+    "ours_fb": {
+      "label": "Ours + 1-FB",
+      "overall": {
+        "n": 3500,
+        "C": 2403,
+        "W": 690,
+        "M": 407,
+        "accuracy_percent": 68.66
+      },
+      "hard": {
+        "n": 1378,
+        "C": 365,
+        "W": 649,
+        "M": 364,
+        "accuracy_percent": 26.49
+      },
+      "middle": {
+        "n": 1072,
+        "C": 993,
+        "W": 38,
+        "M": 41,
+        "accuracy_percent": 92.63
+      },
+      "easy": {
+        "n": 1050,
+        "C": 1045,
+        "W": 3,
+        "M": 2,
+        "accuracy_percent": 99.52
+      }
+    },
+    "adaptive": {
+      "label": "Adaptive Text2GQL",
+      "overall": {
+        "n": 3500,
+        "C": 2189,
+        "W": 526,
+        "M": 785,
+        "accuracy_percent": 62.54
+      },
+      "hard": {
+        "n": 1378,
+        "C": 300,
+        "W": 459,
+        "M": 619,
+        "accuracy_percent": 21.77
+      },
+      "middle": {
+        "n": 1072,
+        "C": 889,
+        "W": 55,
+        "M": 128,
+        "accuracy_percent": 82.93
+      },
+      "easy": {
+        "n": 1050,
+        "C": 1000,
+        "W": 12,
+        "M": 38,
+        "accuracy_percent": 95.24
+      }
+    },
+    "ours_adaptive": {
+      "label": "Ours + Adaptive",
+      "overall": {
+        "n": 3500,
+        "C": 2364,
+        "W": 452,
+        "M": 684,
+        "accuracy_percent": 67.54
+      },
+      "hard": {
+        "n": 1378,
+        "C": 337,
+        "W": 430,
+        "M": 611,
+        "accuracy_percent": 24.46
+      },
+      "middle": {
+        "n": 1072,
+        "C": 984,
+        "W": 20,
+        "M": 68,
+        "accuracy_percent": 91.79
+      },
+      "easy": {
+        "n": 1050,
+        "C": 1043,
+        "W": 2,
+        "M": 5,
+        "accuracy_percent": 99.33
+      }
+    },
+    "no_notes_pure": {
+      "label": "NoNotes-Pure",
+      "overall": {
+        "n": 3500,
+        "C": 2217,
+        "W": 746,
+        "M": 537,
+        "accuracy_percent": 63.34
+      },
+      "hard": {
+        "n": 1378,
+        "C": 259,
+        "W": 675,
+        "M": 444,
+        "accuracy_percent": 18.8
+      },
+      "middle": {
+        "n": 1072,
+        "C": 930,
+        "W": 60,
+        "M": 82,
+        "accuracy_percent": 86.75
+      },
+      "easy": {
+        "n": 1050,
+        "C": 1028,
+        "W": 11,
+        "M": 11,
+        "accuracy_percent": 97.9
+      }
+    },
+    "no_notes": {
+      "label": "NoNotes",
+      "overall": {
+        "n": 3500,
+        "C": 2223,
+        "W": 746,
+        "M": 531,
+        "accuracy_percent": 63.51
+      },
+      "hard": {
+        "n": 1378,
+        "C": 259,
+        "W": 675,
+        "M": 444,
+        "accuracy_percent": 18.8
+      },
+      "middle": {
+        "n": 1072,
+        "C": 935,
+        "W": 60,
+        "M": 77,
+        "accuracy_percent": 87.22
+      },
+      "easy": {
+        "n": 1050,
+        "C": 1029,
+        "W": 11,
+        "M": 10,
+        "accuracy_percent": 98.0
+      }
+    },
+    "pure": {
+      "label": "Pure Dual-Layer",
+      "overall": {
+        "n": 3500,
+        "C": 2328,
+        "W": 656,
+        "M": 516,
+        "accuracy_percent": 66.51
+      },
+      "hard": {
+        "n": 1378,
+        "C": 334,
+        "W": 616,
+        "M": 428,
+        "accuracy_percent": 24.24
+      },
+      "middle": {
+        "n": 1072,
+        "C": 955,
+        "W": 37,
+        "M": 80,
+        "accuracy_percent": 89.09
+      },
+      "easy": {
+        "n": 1050,
+        "C": 1039,
+        "W": 3,
+        "M": 8,
+        "accuracy_percent": 98.95
+      }
+    }
+  }
+}
